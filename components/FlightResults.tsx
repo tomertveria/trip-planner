@@ -42,7 +42,7 @@ function FlightCard({ flight, numTravelers }: { flight: FlightResult; numTravele
         </div>
         <div className="flex items-center gap-2">
           <span className="text-xs font-medium">
-            סה"כ {numTravelers} נוסעים: <span className="text-primary">{formatCurrency(flight.totalPrice)}</span>
+            סה&quot;כ {numTravelers} נוסעים: <span className="text-primary">{formatCurrency(flight.totalPrice)}</span>
           </span>
           {flight.bookingUrl && (
             <Button variant="ghost" size="icon" className="h-6 w-6" asChild>

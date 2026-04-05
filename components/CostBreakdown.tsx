@@ -57,7 +57,7 @@ export default function CostBreakdown({ costBreakdown: cb, numTravelers, flightC
                 <div key={acc.type} className="bg-muted/30 rounded p-2 text-xs">
                   <div className="font-medium mb-1">{acc.label}</div>
                   <div>{formatCurrency(acc.pricePerNight)}/לילה × {acc.numRooms} חדר</div>
-                  <div className="text-primary font-semibold mt-1">סה"כ: {formatCurrency(acc.totalCost)}</div>
+                  <div className="text-primary font-semibold mt-1">סה&quot;כ: {formatCurrency(acc.totalCost)}</div>
                 </div>
               ))}
             </div>
