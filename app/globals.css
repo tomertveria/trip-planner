@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 233 47% 11%;
+    --foreground: 240 30% 95%;
+    --card: 237 28% 14%;
+    --card-foreground: 240 30% 95%;
+    --popover: 237 28% 14%;
+    --popover-foreground: 240 30% 95%;
+    --primary: 220 100% 85%;
+    --primary-foreground: 220 90% 20%;
+    --secondary: 265 100% 87%;
+    --secondary-foreground: 265 90% 28%;
+    --muted: 237 30% 14%;
+    --muted-foreground: 225 13% 64%;
+    --accent: 237 25% 20%;
+    --accent-foreground: 240 30% 95%;
+    --destructive: 357 100% 29%;
+    --destructive-foreground: 3 100% 84%;
+    --border: 231 20% 30%;
+    --input: 237 28% 14%;
+    --ring: 220 100% 85%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-[#0c0c1d] text-on-surface;
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Star field background */
+  .star-field {
+    background-image:
+      radial-gradient(1px 1px at 15px 25px, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 55px 80px, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1px 1px at 110px 40px, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 180px 120px, rgba(255,255,255,0.3), transparent),
+      radial-gradient(1px 1px at 240px 60px, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 300px 150px, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1.5px 1.5px at 350px 30px, rgba(173,198,255,0.5), transparent),
+      radial-gradient(1px 1px at 420px 100px, rgba(255,255,255,0.3), transparent),
+      radial-gradient(1px 1px at 480px 70px, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 520px 140px, rgba(210,187,255,0.4), transparent);
+    background-repeat: repeat;
+    background-size: 600px 200px;
+  }
+
+  /* Nebula radial glow */
+  .nebula-bg {
+    background:
+      radial-gradient(circle at 15% 25%, rgba(59,130,246,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 85% 75%, rgba(124,58,237,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(78,222,163,0.03) 0%, transparent 60%);
+  }
+
+  /* Aurora top gradient */
+  .aurora-top {
+    background: linear-gradient(180deg, rgba(78,222,163,0.12) 0%, rgba(173,198,255,0.08) 30%, transparent 100%);
+  }
+
+  /* Glassmorphism card */
+  .glass-card {
+    background: rgba(41, 40, 58, 0.55);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(173, 198, 255, 0.12);
+  }
+
+  /* Glow border on focus-within */
+  .glow-focus:focus-within {
+    box-shadow: 0 0 15px rgba(173, 198, 255, 0.25);
+    border-color: rgba(173, 198, 255, 0.4) !important;
+  }
+
+  /* Glowing bottom border input */
+  .input-cosmic {
+    @apply bg-transparent border-0 border-b-2 border-outline-variant/30 w-full
+           text-on-surface placeholder:text-on-surface-variant/40
+           focus:outline-none focus:ring-0 focus:border-primary/60
+           transition-colors duration-200 py-2 text-right;
+  }
+
+  /* Primary gradient button */
+  .btn-cosmic {
+    @apply w-full py-4 rounded-full font-bold text-lg flex items-center justify-center gap-3
+           text-white transition-all duration-300 active:scale-95;
+    background: linear-gradient(135deg, #3b82f6, #7c3aed);
+    box-shadow: 0 8px 25px rgba(59,130,246,0.3);
+  }
+  .btn-cosmic:hover {
+    box-shadow: 0 12px 35px rgba(59,130,246,0.5);
+    transform: translateY(-1px);
+  }
+
+  /* Pill selector button */
+  .pill-selector {
+    @apply flex items-center justify-center gap-2 py-3 px-4 rounded-full
+           border border-primary/10 bg-surface-container-high
+           text-sm transition-all duration-200 active:scale-95 cursor-pointer;
+  }
+  .pill-selector.active {
+    @apply bg-primary/20 border-primary/40;
+    box-shadow: 0 0 12px rgba(173,198,255,0.2);
+  }
+
+  /* Interest chip */
+  .interest-chip {
+    @apply flex items-center gap-2 p-3 rounded-2xl
+           bg-surface-container-low border border-white/5
+           text-xs transition-all duration-200 cursor-pointer;
+  }
+  .interest-chip.active {
+    @apply border-tertiary/40 bg-tertiary/10;
+    box-shadow: 0 0 10px rgba(78,222,163,0.15);
+  }
+  .interest-chip:hover:not(.active) {
+    @apply border-primary/30;
+  }
+
+  /* Timeline dot */
+  .timeline-dot {
+    @apply absolute top-0 -right-[9px] w-4 h-4 bg-primary rounded-full;
+    box-shadow: 0 0 10px rgba(173,198,255,0.8);
+  }
+
+  /* Leaflet fix */
+  .leaflet-container { height: 100%; width: 100%; z-index: 1; }
+}
